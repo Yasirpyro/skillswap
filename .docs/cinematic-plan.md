@@ -1,10 +1,8 @@
-# SkillSwap cinematic journey — planned, not started
+# SkillSwap cinematic journey
 
-## Activation gate
+## Sprint 5 approval
 
-The user requested a cinematic reference-inspired journey and explicitly said: **do not touch the current UI; wait until they say when to start**. This document is planning only. No route, component, CSS, animation dependency, image, or current navigation change is authorized by this plan.
-
-Implementation needs both conditions: the orchestrator has confirmed the core request → accepted mission → completed sessions → two portfolio entries → refresh flow; and the user has explicitly told the team to begin the UI work. Core completion, available time, or this document's existence does not substitute for that instruction.
+The user approved cinematic implementation alongside Sprint 5. The orchestrator reran the core exchange through portfolio creation and storage restoration. Browser click-through remains a separate check.
 
 ## Job, source, and destination
 
@@ -12,7 +10,7 @@ Help a student see themselves in a peer skill exchange, then enter the working m
 
 Keep SkillSwap's existing pale canvas, white stage, navy type, violet actions, rounded cards, and Manrope family. Use skill/profile material instead of reproducing the reference's artwork, brand, commerce, pricing, or fake memberships.
 
-Proposed initial target: **an optional `/journey` page**, isolated from the existing task UI. Its working CTA goes to `/discover`. Keep `/` and existing direct app routes working during the preview. The orchestrator owns any later entry-route change within the user's eventual start instruction.
+The showcase uses `/` as the landing page. Its primary action opens `/discover`, which remains a direct entry into the marketplace.
 
 ## Sequence and choreography
 
@@ -63,4 +61,4 @@ After authorization, implement static structure, then fan entrance, then the com
 
 Validation must include desktop, 768px, 390px, and 320px; keyboard navigation; reduced motion; long/local profile names; zero/one/many profiles; real counts and labels; ordinary browser scrolling; no layout shift or scroll trap; and the full core exchange flow after integration. Current browser automation was unavailable, so this plan claims no rendered, motion, accessibility, or device verification.
 
-**Current status: ready as a plan; UI implementation is waiting for the user's explicit go-ahead.**
+**Current status:** Implemented at `/`. The isolated browser walkthrough verified the community link, local profile display, direct Discover entry, and full exchange. Horizontal overflow checks passed at 768, 390, and 320px. The landing uses Manrope with a display headline up to 90px, a white stage, navy text, and violet accents. Artwork uses expressive skill colors, with muted lime reserved for the closing mission panel.

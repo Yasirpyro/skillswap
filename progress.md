@@ -2,7 +2,16 @@
 
 Updated: 2026-12-15 (Asia/Karachi).
 
-## Current one-hour work window
+## Sprint 5 and cinematic landing
+
+- The user approved Sprint 5 and cinematic implementation. Two sub-agents completed the visible Create profile action and the cinematic landing respectively. The profile action was committed as `3fb1c48`.
+- Reran the core Python ↔ Graphic Design exchange from match through both portfolio entries and storage restoration. The direct domain check passed.
+- An isolated headless Chrome session verified the visible profile action, local-profile appearance on the landing page, request and acceptance, four sessions, both portfolios, and persistence after refresh.
+- Landing and Discover passed horizontal overflow checks at 768, 390, and 320px. Desktop screenshots supplied the video source. Separate keyboard and reduced-motion inspection remain open.
+- TypeScript and the production build passed after integrating both changes.
+- The user requested a 30-second Brag demo in a polished SaaS launch style. Its visual source is seven actual MVP screens, with a minimal animated cursor and click cues.
+
+## Earlier work window
 
 - Started at approximately 15:21 PKT; target end approximately 16:21 PKT on 2026-12-15.
 - User reports the Gemini key is now present in `.env.example`. Live verification is assigned to Backend Agent; no secret values will be printed.
@@ -53,8 +62,8 @@ Updated: 2026-12-15 (Asia/Karachi).
 
 - Core MVP implementation is complete through PRD step 9; minimal profile and demo controls also ship.
 - Local server is kept running for the user's review.
-- Optional landing page was not added. The app opens directly on Discover.
-- Browser click-through and responsive/keyboard inspection remain unverified because the browser automation host is unavailable.
+- The app opens on the cinematic landing page. Discover is directly accessible at `/discover`.
+- The exchange and profile flows passed a clean browser click-through. Independent keyboard and reduced-motion inspection remain open.
 - Real-key Gemini mission generation and no-key fallback are verified. Transient provider high demand still falls back safely.
 
 ## Verification and decisions

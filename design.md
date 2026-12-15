@@ -114,7 +114,7 @@ Reference: [43-second design video](ref-design-vid/4d32e42469657663b66a3c08aeccd
 | 0:26–0:30 | Editorial cards and marketplace row | Rounded student and portfolio cards |
 | 0:35–0:39 | Tilted pricing cards and vivid lime panel | Confidence, scale, and artwork; no pricing or memberships |
 
-The implemented artwork is geometry and Lucide icons, not the video's licensed artwork. Static decorative tiles rotate inside artwork headers; the current-student summary has a slight desktop tilt. This source differs from the earlier proposal to reserve all tilt for the optional landing page. Controls and page transitions stay stable. The optional landing page is not implemented and must not be described as shipped.
+The app uses geometric skill artwork and Lucide icons. Static decorative tiles rotate inside artwork headers, and the current-student summary has a slight desktop tilt. The landing page uses separate profile card compositions for the introduction and community sections.
 
 ## Colors
 
@@ -162,13 +162,14 @@ The marketplace grid is three columns from 1100px, two from 700–1099px, and on
 
 Student detail uses two work areas with a 1.1:1 column ratio and a 48px gap; the gap becomes 24px below 1100px. Detail, mission sessions, and portfolio grids stack below 700px. Paired skill tiles stack below 360px.
 
-The top header holds brand, Discover, Dashboard, Portfolio, and current identity. On mobile, labeled navigation wraps to a second row. The own-profile link remains a visible 44px action even though its avatar shrinks to 30px. The identity selector is a simple local-demo control, not authentication.
+The top header holds the wordmark, Discover, Dashboard, Portfolio, the current identity, and **Create profile**. The wordmark opens the landing page. On mobile, labeled navigation wraps to a second row. The profile link keeps its 44px action area as the avatar shrinks to 30px. The identity selector switches between profiles in the local demo.
 
 ### Implemented routes and workflow
 
 | Route | Student job |
 | --- | --- |
-| `/` and `/discover` | Search names/skills, combine category filters, compare real candidates |
+| `/` | Explore the cinematic introduction and see students in the local community |
+| `/discover` | Search names and skills, combine category filters, compare candidates |
 | `/students/[id]` | Inspect a profile, reciprocal value, score components, and request state |
 | `/dashboard` | Review incoming/sent requests and open accepted or completed exchanges |
 | `/missions/[id]` | Read both learning directions and record shared progress |
@@ -213,17 +214,13 @@ The deterministic template is immediately usable. An optional Gemini enhancement
 
 Portfolio cards show actual completed mission metadata, both skill directions, partner, deliverable description, and stored date formatted for Asia/Karachi. The typographic cover does not pretend to be an uploaded artifact or an external certificate.
 
-### Future cinematic journey — waiting for user start
+### Cinematic journey
 
-**Not implemented. Current UI is frozen by the user's latest instruction.** Core completion alone does not authorize this phase. Start only after the orchestrator confirms the core exchange loop and the user explicitly says to begin UI changes.
-
-The pinned reference supplies two connected scenes: a large left-aligned message beside a fan of overlapping rounded profile cards, followed on normal scroll by a community scene with two arcs of smaller profiles around a centered message. Use actual stored student records, clearly distinguishing seeded demo students from profiles created in this browser. The current model does not prove authenticated registration or a global community.
-
-Plan the showcase as an isolated optional `/journey` surface first. Keep `/discover`, student detail, dashboard, missions, portfolio, and their controls intact. The narrative leads into the working Discover flow; it never replaces comparison, scoring evidence, or request actions with motion. Full scene choreography, real-data mapping, responsive behavior, performance bounds, ownership, and activation checks are in [.docs/cinematic-plan.md](.docs/cinematic-plan.md). No current source token or component behavior is changed by this future plan.
+The home page opens with a large headline and a fan of student cards, then reveals the community as visitors scroll. The community uses the students stored in this browser and distinguishes seeded demo students from profiles created locally. The Python ↔ Graphic Design example connects the story to the exchange workflow. The primary action opens Discover. [Cinematic design reference and plan](.docs/cinematic-plan.md)
 
 ### Feedback, empty states, and demo controls
 
-Saved actions announce through persistent state and a polite live message. Storage failures show an alert and do not claim saved success. No-results views offer Clear filters. Missing records offer a working return link. Empty portfolio content explains how a completed mission will appear. Demo controls contain the working profile-creation link and a reset action with explicit confirmation.
+Saved actions announce through persistent state and a polite live message. Storage failures show an alert. No-results views offer Clear filters. Missing records offer a return link. Empty portfolio content explains how a completed mission will appear. The app header exposes profile creation, and local demo controls contain the reset action and its confirmation.
 
 Use [the interactive flow guide](.docs/ux-flow.html) for the acceptance journey, request branches, and deterministic matching rules. It is documentation rather than an app prototype.
 

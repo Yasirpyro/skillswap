@@ -23,7 +23,7 @@ npm install
 npm run dev
 ```
 
-Open http://127.0.0.1:3000. The app starts on Discover. Requirements and decisions live in `PRODUCT.md`, `design.md`, and `.docs/`. `progress.md` records current implementation and verification status.
+Open http://127.0.0.1:3000 for the cinematic introduction, or go directly to http://127.0.0.1:3000/discover. Requirements and decisions live in `PRODUCT.md`, `design.md`, and `.docs/`. `progress.md` records current implementation and verification status.
 
 ## Demo
 
@@ -34,7 +34,7 @@ Open http://127.0.0.1:3000. The app starts on Discover. Requirements and decisio
 5. Mark all four sessions complete, then complete the mission.
 6. Open Portfolio. Switch back to Ayaan to see the other portfolio entry. Refresh to confirm saved progress.
 
-Dashboard also supports rejection. Duplicate and self-requests are blocked. Local demo controls below the page allow a confirmed reset and a minimal new profile.
+Dashboard also supports rejection. Duplicate and self-requests are blocked. Use **Create profile** in the header to add a local student. The new profile appears in the landing page’s community section in the same browser. Local demo controls below the page allow a confirmed reset.
 
 ## Optional Gemini mission content
 
@@ -69,8 +69,8 @@ $env:SKILLSWAP_BUILD_DIR='.next-verify'
 npm run build
 ```
 
-The production build and direct domain/storage checks pass. Live Gemini mission generation returned validated content with four sessions. See `progress.md` for the exact evidence. Browser automation is unavailable in this session, so live click-through, responsive screenshots, and keyboard interaction still need verification.
+The production build, TypeScript, and direct domain checks passed. An isolated Chrome session verified profile creation, the exchange through both portfolios, persistence after refresh, and horizontal overflow at three smaller widths. Live Gemini mission generation returned validated content with four sessions. See `progress.md` for the verification record.
 
 ## MVP limits
 
-Data stays in localStorage in this browser. This is a seeded demo with identity selection, not authenticated multi-user access. New profiles have name, one offered skill, and one desired skill from the demo taxonomy; extended profile editing is out of scope. Deliverables are descriptions, without file uploads or external certification. No chat, payments, database, contextual AI assistant, or landing page is included.
+Data stays in localStorage in this browser. This is a seeded demo with identity selection. New profiles have a name, one offered skill, and one desired skill from the demo taxonomy. Deliverables are descriptions. The MVP scope excludes authentication, a database, chat, payments, file uploads, and a contextual AI assistant.
