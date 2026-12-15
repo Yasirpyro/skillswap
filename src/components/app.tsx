@@ -1,8 +1,8 @@
 'use client';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useState } from 'react';
-import { ArrowDownUp, ArrowLeft, ArrowRight, ArrowUpRight, Search, SlidersHorizontal, X } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { ArrowDownUp, ArrowLeft, ArrowRight, ArrowUpRight, Search, SlidersHorizontal, UserPlus, X } from 'lucide-react';
 import { useStore } from './store';
 import { Avatar, EmptyState, ScoreBreakdown, SkillArt, SkillPair, Status } from './ui';
 import { matchStudents, rankStudents } from '@/lib/matching';
@@ -12,12 +12,113 @@ import MissionView from './mission-view';
 import Portfolio from './portfolio';
 import CreateProfile from './create-profile';
 
-export default function SkillSwapApp(){
- const path=usePathname(); const router=useRouter(); const {data,update,message,error,clearMessage,reset}=useStore();
- const you=data.students.find(s=>s.id===data.currentId)!; const [confirmReset,setConfirmReset]=useState(false);
- return <div className="app-stage"><a className="skip-link" href="#main">Skip to content</a><header className="app-header"><Link className="brand" href="/discover" aria-label="SkillSwap Discover"><span className="brand-mark"><ArrowDownUp size={23}/></span>SkillSwap<span className="brand-dot">.</span></Link><nav aria-label="Main navigation">{[['/discover','Discover'],['/dashboard','Dashboard'],['/portfolio','Portfolio']].map(([href,label])=><Link key={href} href={href} aria-current={path===href||(path==='/'&&href==='/discover')?'page':undefined}>{label}</Link>)}</nav><div className="identity"><Link aria-label="View your profile" href={`/students/${you.id}`}><Avatar student={you} small/></Link><label><span>Viewing as</span><select aria-label="Current demo student" value={you.id} onChange={event=>{if(update(d=>({...d,currentId:event.target.value}),'Student switched.'))router.push('/dashboard')}}>{data.students.map(student=><option key={student.id} value={student.id}>{student.name}</option>)}</select></label></div></header>
- <main id="main">{error&&<div className="notice error" role="alert">{error}</div>}{message&&<div className="notice" role="status">{message}<button aria-label="Dismiss notification" onClick={clearMessage}><X size={16}/></button></div>}{path.startsWith('/students/')?<StudentDetail id={path.split('/')[2]}/>:path.startsWith('/missions/')?<MissionView id={path.split('/')[2]}/>:path==='/dashboard'?<Dashboard/>:path==='/portfolio'?<Portfolio/>:path==='/profile/new'?<CreateProfile/>:<Discover key={you.id}/>}<details className="demo-controls"><summary>Local demo controls</summary><p>Profiles and progress stay in this browser. Choose a seeded student above to view the other side of an exchange.</p><Link className="text-link" href="/profile/new">Create your own profile <ArrowUpRight size={14}/></Link><div className="demo-reset">{confirmReset?<><p>Clear all local profiles, requests, and mission progress?</p><button className="button danger" onClick={()=>{reset();setConfirmReset(false);router.push('/discover')}}>Yes, reset demo</button><button className="button secondary" onClick={()=>setConfirmReset(false)}>Keep my progress</button></>:<button className="button secondary" onClick={()=>setConfirmReset(true)}>Reset demo data</button>}</div></details></main>
- <footer className="app-footer"><span>Give a little knowledge. Get a whole new skill.</span><span>Local demo · {data.students.length} students</span></footer></div>
+const appNavigation = [
+  { href: '/discover', label: 'Discover' },
+  { href: '/dashboard', label: 'Dashboard' },
+  { href: '/portfolio', label: 'Portfolio' },
+];
+
+export default function SkillSwapApp() {
+  const path = usePathname();
+  const router = useRouter();
+  const { data, update, message, error, clearMessage, reset } = useStore();
+  const you = data.students.find(student => student.id === data.currentId)!;
+  const [confirmReset, setConfirmReset] = useState(false);
+  const resetTrigger = useRef<HTMLButtonElement>(null);
+
+  function switchStudent(id: string) {
+    if (update(current => ({ ...current, currentId: id }), 'Student switched.')) {
+      router.push('/dashboard');
+    }
+  }
+
+  function closeResetConfirmation() {
+    setConfirmReset(false);
+    resetTrigger.current?.focus();
+  }
+
+  let page = <Discover key={you.id} />;
+  if (path.startsWith('/students/')) page = <StudentDetail id={path.split('/')[2]} />;
+  if (path.startsWith('/missions/')) page = <MissionView id={path.split('/')[2]} />;
+  if (path === '/dashboard') page = <Dashboard />;
+  if (path === '/portfolio') page = <Portfolio />;
+  if (path === '/profile/new') page = <CreateProfile />;
+
+  return (
+    <div className="app-stage">
+      <a className="skip-link" href="#main">Skip to content</a>
+      <header className="app-header app-header-with-profile">
+        <Link className="brand" href="/" aria-label="SkillSwap home">
+          <span className="brand-mark"><ArrowDownUp size={23} aria-hidden="true" /></span>
+          SkillSwap<span className="brand-dot">.</span>
+        </Link>
+        <nav aria-label="Main navigation">
+          {appNavigation.map(({ href, label }) => (
+            <Link key={href} href={href} aria-current={path === href ? 'page' : undefined}>
+              {label}
+            </Link>
+          ))}
+        </nav>
+        <div className="identity">
+          <Link aria-label="View your profile" href={`/students/${you.id}`}>
+            <Avatar student={you} small />
+          </Link>
+          <label>
+            <span>Viewing as</span>
+            <select aria-label="Current demo student" value={you.id} onChange={event => switchStudent(event.target.value)}>
+              {data.students.map(student => <option key={student.id} value={student.id}>{student.name}</option>)}
+            </select>
+          </label>
+        </div>
+        {path !== '/profile/new' && (
+          <Link className="button create-profile-action" href="/profile/new">
+            <UserPlus size={16} aria-hidden="true" /> Create profile
+          </Link>
+        )}
+      </header>
+      <main id="main" tabIndex={-1}>
+        {error && <div className="notice error" role="alert">{error}</div>}
+        {message && (
+          <div className="notice" role="status">
+            {message}<button aria-label="Dismiss notification" onClick={clearMessage}><X size={16} /></button>
+          </div>
+        )}
+        {page}
+        <details className="demo-controls">
+          <summary>Local demo controls</summary>
+          <p>Profiles and progress stay in this browser. Choose a seeded student above to view the other side of an exchange.</p>
+          <div className="demo-reset">
+            <button
+              className="button secondary"
+              ref={resetTrigger}
+              aria-expanded={confirmReset}
+              aria-controls="reset-demo-confirmation"
+              onClick={() => setConfirmReset(open => !open)}
+            >
+              Reset demo data
+            </button>
+          </div>
+          <div id="reset-demo-confirmation" hidden={!confirmReset}>
+            <div className="demo-reset">
+              <p>Clear all local profiles, requests, and mission progress?</p>
+              <button className="button danger" onClick={() => {
+                reset();
+                closeResetConfirmation();
+                router.push('/discover');
+              }}>
+                Yes, reset demo
+              </button>
+              <button className="button secondary" onClick={closeResetConfirmation}>Keep my progress</button>
+            </div>
+          </div>
+        </details>
+      </main>
+      <footer className="app-footer">
+        <span>Give a little knowledge. Get a whole new skill.</span>
+        <span>Local demo · {data.students.length} students</span>
+      </footer>
+    </div>
+  );
 }
 function StudentDetail({id}:{id:string}){
  const {data,update}=useStore();const you=data.students.find(s=>s.id===data.currentId)!;const student=data.students.find(s=>s.id===id);
