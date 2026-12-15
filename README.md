@@ -60,9 +60,13 @@ Either participant can mark shared sessions complete. All four sessions must be 
 ## Validation
 
 ```powershell
+npm install
 npm run typecheck
 npm run build
+npm run start
 ```
+
+Open http://127.0.0.1:3000 in your browser to access the production build locally (`npm run typecheck` and `npm run build` only verify and compile the app without starting the server).
 
 To build without disturbing the running dev server's output:
 
