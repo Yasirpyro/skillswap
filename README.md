@@ -14,7 +14,9 @@ Your skills are your currency. A local student marketplace for reciprocal skill 
 
 **Google Drive video link:** `[Paste the final Google Drive video link here]`
 
-The project video will be produced with the `brag` skill after the MVP is finalized. The rendered video will then be added to this repository at `docs/video/skillswap-demo.mp4`, and this section will link to it. No project video has been generated or committed yet.
+[Watch or download the 30-second SkillSwap demo](docs/video/skillswap-demo.mp4). It follows the real app from the cinematic landing page through a Python ↔ Graphic Design match, a shared mission, and the completed portfolio.
+
+Music by [Sascha Ende](https://ende.app/en), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Run
 

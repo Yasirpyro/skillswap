@@ -7,9 +7,11 @@ Updated: 2026-12-15 (Asia/Karachi).
 - The user approved Sprint 5 and cinematic implementation. Two sub-agents completed the visible Create profile action and the cinematic landing respectively. The profile action was committed as `3fb1c48`.
 - Reran the core Python ↔ Graphic Design exchange from match through both portfolio entries and storage restoration. The direct domain check passed.
 - An isolated headless Chrome session verified the visible profile action, local-profile appearance on the landing page, request and acceptance, four sessions, both portfolios, and persistence after refresh.
-- Landing and Discover passed horizontal overflow checks at 768, 390, and 320px. Desktop screenshots supplied the video source. Separate keyboard and reduced-motion inspection remain open.
+- Landing and Discover passed horizontal overflow checks at 768, 390, and 320px. Desktop screenshots supplied the video source. Browser checks confirmed keyboard activation of Create profile and disabled fan motion with reduced motion enabled.
 - TypeScript and the production build passed after integrating both changes.
-- The user requested a 30-second Brag demo in a polished SaaS launch style. Its visual source is seven actual MVP screens, with a minimal animated cursor and click cues.
+- The cinematic landing milestone was pushed as `1bacc84`. The 30-second Brag demo uses seven actual MVP screens, with a minimal animated cursor and click cues.
+- HyperFrames rendered the demo with zero check errors. FFprobe verified an exact 30-second H.264/AAC export at 1920×1080, 30 fps, and 900 frames. Inspected the first frame, the Send request cursor click, and the completed portfolio.
+- The MP4 and first-frame poster are in `docs/video/`. The README links to the MP4 and retains the Google Drive placeholder.
 
 ## Earlier work window
 
@@ -63,7 +65,7 @@ Updated: 2026-12-15 (Asia/Karachi).
 - Core MVP implementation is complete through PRD step 9; minimal profile and demo controls also ship.
 - Local server is kept running for the user's review.
 - The app opens on the cinematic landing page. Discover is directly accessible at `/discover`.
-- The exchange and profile flows passed a clean browser click-through. Independent keyboard and reduced-motion inspection remain open.
+- The exchange and profile flows passed a clean browser click-through. Focused keyboard and reduced-motion checks passed.
 - Real-key Gemini mission generation and no-key fallback are verified. Transient provider high demand still falls back safely.
 
 ## Verification and decisions
