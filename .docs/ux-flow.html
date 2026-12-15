@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SkillSwap — exchange flow guide</title>
+  <style>
+    :root{color-scheme:light;--canvas:#f4f5f8;--surface:#fff;--ink:#14213d;--muted:#566176;--line:#dde2eb;--accent:#5145cd;--tint:#eeebff}
+    *{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.5 Arial,sans-serif}main{max-width:1120px;margin:40px auto;padding:40px;background:var(--surface);border-radius:24px}h1{font-size:clamp(28px,4vw,44px);line-height:1.1;letter-spacing:-.03em;margin:0 0 16px}h2{font-size:24px;line-height:1.25;margin:0 0 16px}p{max-width:70ch;margin:0 0 20px}.intro,.note{color:var(--muted)}a{color:var(--accent);text-underline-offset:4px}button{font:inherit;cursor:pointer;min-height:44px;color:var(--ink);background:white;border:1px solid #7b879d;border-radius:12px;padding:10px 16px}button:hover{background:var(--tint)}button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}button[aria-selected="true"]{background:var(--accent);color:white;border-color:var(--accent)}nav{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 32px}.flow{display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,1.6fr);gap:32px}.steps{list-style:none;padding:0;margin:0;display:grid;gap:8px;align-content:start}.steps button{display:flex;text-align:left;gap:12px;width:100%;border-color:var(--line)}.steps button[aria-current="step"]{background:var(--tint);border-color:var(--accent);font-weight:600}.number{font-variant-numeric:tabular-nums;color:var(--accent);min-width:22px}.detail{min-width:0;padding:24px;background:#f8f9fc;border-radius:16px;align-self:start}.detail ul{padding-left:22px;margin:0 0 24px}.detail li+li{margin-top:8px}.detail strong{display:block;margin-bottom:8px}.actions{display:flex;justify-content:space-between;gap:12px;margin-top:24px}.actions button:disabled{cursor:default;color:var(--muted);background:var(--canvas);border-color:var(--line)}footer{padding-top:32px;margin-top:32px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}::selection{background:var(--tint);color:var(--ink)}[hidden]{display:none!important}@media(max-width:700px){main{margin:16px;padding:24px;border-radius:16px}.flow{grid-template-columns:1fr;gap:24px}.detail{padding:20px}nav{margin-top:24px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+<main>
+  <h1>A useful skill swap, from both sides.</h1>
+  <p class="intro">An interactive documentation guide for the SkillSwap demo. Choose a flow, then select a step to inspect its rule. These controls explain the design; they do not change application data.</p>
+  <nav role="tablist" aria-label="Exchange flow">
+    <button id="tab-journey" role="tab" aria-controls="flow-panel" aria-selected="true" tabindex="0" data-flow="journey">Acceptance journey</button>
+    <button id="tab-requests" role="tab" aria-controls="flow-panel" aria-selected="false" tabindex="-1" data-flow="requests">Request lifecycle</button>
+    <button id="tab-matching" role="tab" aria-controls="flow-panel" aria-selected="false" tabindex="-1" data-flow="matching">Matching rules</button>
+  </nav>
+  <section id="flow-panel" role="tabpanel" aria-labelledby="tab-journey">
+    <div class="flow">
+      <ol class="steps" id="steps" aria-label="Flow steps"></ol>
+      <div class="detail" id="detail" aria-live="polite" aria-atomic="true"></div>
+    </div>
+    <div class="actions"><button id="previous" type="button">Previous step</button><button id="next" type="button">Next step</button></div>
+  </section>
+  <footer>Source of truth: PRD Sections 5 and 10. The four-session completion condition is the selected implementation policy where the PRD is silent. <a href="../design.md">Read the design specification</a>. This file works offline and uses no external assets.</footer>
+  <noscript><p>This guide needs JavaScript for its step controls. The complete rules remain available in <a href="../design.md">design.md</a> and the PRD.</p></noscript>
+</main>
+<script>
+const flows = {
+  journey: [
+    ['Pick Student A', 'Start from a known student identity.', ['Student A offers Python and wants Graphic Design.', 'Keep the current identity visible. This is a local seeded demo, with no sign-in requirement.']],
+    ['Discover Student B', 'See the reciprocal value before sending anything.', ['Student B offers Graphic Design and wants Python.', 'Show compatibility points, the plain-language reason, and all six score components.', 'Reciprocal candidates rank above one-sided candidates.']],
+    ['Send a request', 'Student A explicitly starts the exchange.', ['Save a pending request before announcing success.', 'Block self-requests and duplicate requests between the pair, including the reverse direction.', 'Show Request sent as persistent state.']],
+    ['Switch and accept', 'Student B makes the acceptance decision.', ['Switch the current identity to Student B.', 'The incoming pending request provides Accept request and Reject.', 'Accepting saves the exchange state. AI cannot accept or reject it.']],
+    ['Open the mission', 'A usable learning plan follows acceptance.', ['Create the deterministic local template first.', 'Show two sessions per learning direction, an exercise for each session, and a concrete deliverable.', 'An optional AI enhancement cannot block the mission or reset progress.']],
+    ['Complete the learning', 'The student records progress with explicit actions.', ['Mark sessions complete and show the saved progress.', 'Selected implementation policy: enable Complete mission when all four sessions are complete.', 'Completing the mission is an explicit action. AI cannot complete sessions or missions.']],
+    ['Read both portfolios', 'Each participant receives evidence of the same exchange.', ['Create one portfolio entry per participant.', 'Show the skills learned and taught from that participant’s perspective.', 'Repeat clicks must not create duplicate entries.']],
+    ['Refresh the page', 'The completed exchange remains available.', ['Restore requests, missions, session progress, and portfolio entries from browser storage.', 'The full journey works without an AI key.', 'If storage fails, explain that progress was not saved rather than claiming success.']]
+  ],
+  requests: [
+    ['Pending request', 'Send request creates the first persisted request state.', ['The sender sees Waiting for response.', 'The recipient sees Accept request and Reject.', 'Both students see the same request record from their own perspective.']],
+    ['Accept branch', 'The recipient accepts the pending request.', ['Save accepted state and create or retrieve the exchange mission.', 'Make repeat acceptance safe: one exchange must not create duplicate missions.', 'Show Open mission as the next valid action.']],
+    ['Reject branch', 'The recipient rejects the pending request.', ['Save rejected state for both students.', 'Do not create a mission or portfolio entry.', 'Retry, resend, and withdrawal are not defined by the PRD; do not invent their controls.']],
+    ['Active mission', 'The accepted exchange carries real session progress.', ['Both teaching directions remain visible.', 'Only explicit student actions record completion.', 'The local mission template remains usable if optional AI generation fails.']],
+    ['Completed exchange', 'Explicit mission completion creates portfolio evidence.', ['Show the exchange as completed on the dashboard.', 'Create one portfolio entry for each participant.', 'Refreshing or repeating the completion action must preserve one result.']]
+  ],
+  matching: [
+    ['Read recorded evidence', 'The engine uses student data, never guesses.', ['Compare offered and desired skills in both directions.', 'Read recorded proficiency, availability, goals, and learning style.', 'If evidence for a component is missing, award zero and state why.']],
+    ['Compute six components', 'The deterministic maximum is 100 compatibility points.', ['A offers what B wants: up to 30. B offers what A wants: up to 30.', 'Proficiency: up to 15. Availability: up to 10.', 'Learning goals: up to 10. Teaching/learning style: up to 5.', 'The implementation must define evidence-based partial rules. AI never sets or adjusts a score.']],
+    ['Rank reciprocal pairs first', 'Reciprocity is a ranking rule independent of total points.', ['A reciprocal pair has positive points on both 30-point skill components.', 'Rank all reciprocal pairs above every one-sided pair, regardless of total score.', 'Use deterministic score ordering and a stable tie-breaker within each group.']],
+    ['Explain every match', 'The student can inspect the reason next to the number.', ['Show all six components, including zero and missing-evidence explanations.', 'Label the total /100. Do not present it as a success probability.', 'AI may improve optional explanation text; it cannot alter the underlying evidence, points, or ranking.']]
+  ]
+};
+let currentFlow = 'journey';
+let currentStep = 0;
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+const steps = document.getElementById('steps');
+const detail = document.getElementById('detail');
+function render() {
+  const entries = flows[currentFlow];
+  steps.replaceChildren();
+  entries.forEach((entry, index) => {
+    const item = document.createElement('li');
+    const button = document.createElement('button');
+    button.type = 'button';
+    if (index === currentStep) button.setAttribute('aria-current', 'step');
+    const number = document.createElement('span');
+    number.className = 'number'; number.textContent = String(index + 1).padStart(2, '0'); number.setAttribute('aria-hidden', 'true');
+    const label = document.createElement('span'); label.textContent = entry[0];
+    button.append(number, label); button.addEventListener('click', () => { currentStep = index; render(); steps.children[index].firstElementChild.focus(); });
+    item.append(button); steps.append(item);
+  });
+  const entry = entries[currentStep];
+  const heading = document.createElement('h2'); heading.textContent = entry[0];
+  const summary = document.createElement('p'); summary.textContent = entry[1];
+  const list = document.createElement('ul');
+  entry[2].forEach(text => {const item = document.createElement('li'); item.textContent = text; list.append(item);});
+  const position = document.createElement('p'); position.className = 'note'; position.textContent = `Step ${currentStep + 1} of ${entries.length}`;
+  detail.replaceChildren(heading, summary, list, position);
+  document.getElementById('previous').disabled = currentStep === 0;
+  document.getElementById('next').disabled = currentStep === entries.length - 1;
+}
+function selectTab(tab) {
+  currentFlow = tab.dataset.flow; currentStep = 0;
+  tabs.forEach(item => {const selected = item === tab; item.setAttribute('aria-selected', String(selected)); item.tabIndex = selected ? 0 : -1;});
+  document.getElementById('flow-panel').setAttribute('aria-labelledby', tab.id);
+  render();
+}
+tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => selectTab(tab));
+  tab.addEventListener('keydown', event => {
+    let next = index;
+    if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+    else if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = tabs.length - 1;
+    else return;
+    event.preventDefault(); selectTab(tabs[next]); tabs[next].focus();
+  });
+});
+document.getElementById('previous').addEventListener('click', () => {if (currentStep > 0) {currentStep--; render();}});
+document.getElementById('next').addEventListener('click', () => {if (currentStep < flows[currentFlow].length - 1) {currentStep++; render();}});
+render();
+</script>
+</body>
+</html>

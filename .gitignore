@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.next-verify/
+.env*
+.npm-cache/
+*.tsbuildinfo
+npm-debug.log*
+.agents/
+ref-design-vid/
+skills-lock.json
+.impeccable/shots/
+brag-output*/
+.tmp/
