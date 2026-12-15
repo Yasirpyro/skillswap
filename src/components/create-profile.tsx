@@ -1,0 +1,12 @@
+'use client';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { useStore } from './store';
+export default function CreateProfile(){
+ const {data,update}=useStore();const router=useRouter();const [name,setName]=useState('');const [offer,setOffer]=useState('Python');const [want,setWant]=useState('Graphic Design');const [error,setError]=useState('');
+ const skills=[...new Map(data.students.flatMap(student=>[...student.offers,...student.wants]).map(skill=>[skill.name,skill])).values()];
+ function submit(event:React.FormEvent){event.preventDefault();if(name.trim().length<2){setError('Enter your name using at least two characters.');return}if(offer===want){setError('Choose a different skill to learn.');return}const id=crypto.randomUUID();if(update(d=>({...d,currentId:id,students:[...d.students,{id,name:name.trim(),initials:name.trim().split(/\s+/).map(p=>p[0]).slice(0,2).join('').toUpperCase(),course:'Student · local demo',bio:'Here to share a skill and learn something new.',offers:[{...skills.find(s=>s.name===offer)!,level:0}],wants:[{...skills.find(s=>s.name===want)!,level:0}],color:'lavender'}]}),'Your profile is saved in this browser.'))router.push('/discover')}
+ return <><Link className="back-link" href="/discover"><ArrowLeft size={15}/> Back to Discover</Link><div className="page-heading"><div><h1>Bring your skill to the swap.</h1><p>Start with what you know and what you want to learn.</p></div></div><form className="profile-form" onSubmit={submit}><label>Your name<input value={name} onChange={e=>setName(e.target.value)} required minLength={2} maxLength={70} autoComplete="name" placeholder="e.g. Ali Khan"/></label><label>I can teach<select value={offer} onChange={e=>setOffer(e.target.value)}>{skills.map(skill=><option key={skill.name}>{skill.name}</option>)}</select></label><label>I want to learn<select value={want} onChange={e=>setWant(e.target.value)}>{skills.map(skill=><option key={skill.name}>{skill.name}</option>)}</select></label><p className="form-note">This is a local student profile. Availability, proficiency, goals, and learning style are not provided, so those score components contribute zero.</p>{error&&<p role="alert" className="form-note">{error}</p>}<button className="button" type="submit">Create profile <ArrowRight size={16}/></button></form></>
+}
